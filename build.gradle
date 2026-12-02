@@ -31,13 +31,16 @@ gradlePlugin {
     }
 }
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
 
 dependencies {
     implementation gradleApi()
     implementation localGroovy()
-    implementation 'org.apache.openjpa:openjpa:3.2.2'
+    implementation 'org.apache.openjpa:openjpa:4.2.0'
 }
 
 compileGroovy {

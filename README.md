@@ -5,7 +5,8 @@
 
 The plugin is available in the [Gradle Plugin Portal](https://plugins.gradle.org/plugin/com.radcortez.openjpa.gradle.plugin)
 
-This plugin requires Gradle 7.x and targets [OpenJPA](https://openjpa.apache.org) 3.2.x.
+This plugin requires Gradle 8.x and Java 17+. It targets [OpenJPA](https://openjpa.apache.org) 4.2.x, which uses
+Jakarta EE (`jakarta.persistence`) annotations.
 
 ## Usage
 In a Gradle project where you want to use the OpenJPA Gradle Plugin, add the following snippet:
@@ -21,7 +22,7 @@ buildscript {
     }
 
     dependencies {
-        classpath("com.radcortez.gradle:openjpa-gradle-plugin:3.2.0")
+        classpath("com.radcortez.gradle:openjpa-gradle-plugin:4.2.0")
     }
 }
 ```
@@ -67,7 +68,7 @@ You can pass additional configuration to the `metamodel` task with:
 openjpa {
     metamodel {
         metamodelOutputFolder 'build/generated'
-        metamodelDependency 'org.apache.openjpa:openjpa:3.1.0'
+        metamodelDependency 'org.apache.openjpa:openjpa:4.2.0'
     }
 }
 ```
@@ -164,7 +165,7 @@ openjpa {
 **metamodelDependency**
 * _Description_: The OpenJPA dependency to use to generate the metamodel source files.
 * _Type:_ String
-* _Default:_ org.apache.openjpa:openjpa:3.1.0
+* _Default:_ org.apache.openjpa:openjpa:4.2.0
 * _Required:_ No
 * _Scope:_ metamodel
 
